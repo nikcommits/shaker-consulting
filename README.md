@@ -26,6 +26,18 @@ PUBLIC_SITE_URL=https://www.beispiel.de npm run build
 
 Erst dann werden Canonicals, absolute Open-Graph-URLs, `hreflang`, Sitemap und der Sitemap-Verweis in `robots.txt` erzeugt. Ohne diese Variable bleibt der lokale Build gültig, ohne eine falsche Domain zu veröffentlichen.
 
+## Deployment
+
+Die Website wird über Cloudflare Pages veröffentlicht:
+
+- Cloudflare-Pages-Projekt: `uebersetzungsbuero-krefeld`
+- Produktionsdomain: `https://uebersetzungsbuero-krefeld.de`
+- Git-Quelle: `nikcommits/shaker-consulting`, Branch `main`
+- Build-Befehl: `npm run build`, Ausgabeverzeichnis `dist`
+- Build-Variable: `PUBLIC_SITE_URL=https://uebersetzungsbuero-krefeld.de`
+
+Jeder Push auf `main` löst ein neues Production-Deployment aus.
+
 ## Rechtliche Seiten
 
 Die Zielpfade für Impressum und Datenschutz werden in `src/config/site.ts` unter `legal` eingetragen, sobald die geprüften Inhalte vorliegen. Solange die Werte leer sind, zeigt die Website keine irreführenden oder unvollständigen Links.
